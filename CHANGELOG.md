@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.19.5-aio.1 - 2026-11-28
+
+### Fixes
+
+- Upgrade Penpot to 2.19.4 and repair public MCP routing (#28)
+
+### Maintenance
+
+- Update upstream pins for penpot-aio (#30)
+
 ## 2.19.4-aio.1 - 2026-11-24
 
 ### Fixes
