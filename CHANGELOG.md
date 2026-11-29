@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.19.5-aio.3 - 2026-11-29
+
+### Features
+
+- Inventory Penpot's exporter settings and keep blank ones from breaking it
+
 ## 2.19.5-aio.2 - 2026-11-28
 
 ### Build
