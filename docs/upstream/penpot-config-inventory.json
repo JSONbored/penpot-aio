@@ -166,6 +166,22 @@
       "sources": ["backend_config"]
     },
     {
+      "config_key": "browser-pool-max",
+      "default": "",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_BROWSER_POOL_MAX",
+      "sources": ["exporter_config"]
+    },
+    {
+      "config_key": "browser-pool-min",
+      "default": "",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_BROWSER_POOL_MIN",
+      "sources": ["exporter_config"]
+    },
+    {
       "default": "",
       "enum": [],
       "kind": "string",
@@ -383,11 +399,44 @@
       "sources": ["backend_config"]
     },
     {
+      "config_key": "exporter-job-ttl",
+      "default": "3600",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_EXPORTER_JOB_TTL",
+      "sources": ["exporter_config"]
+    },
+    {
+      "config_key": "exporter-max-concurrent-jobs",
+      "default": "4",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_EXPORTER_MAX_CONCURRENT_JOBS",
+      "sources": ["exporter_config"]
+    },
+    {
+      "config_key": "exporter-max-jobs-per-profile",
+      "default": "2",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_EXPORTER_MAX_JOBS_PER_PROFILE",
+      "sources": ["exporter_config"]
+    },
+    {
+      "config_key": "exporter-queue-max",
+      "default": "64",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_EXPORTER_QUEUE_MAX",
+      "sources": ["exporter_config"]
+    },
+    {
+      "config_key": "exporter-replica-id",
       "default": "",
       "enum": [],
       "kind": "string",
       "name": "PENPOT_EXPORTER_REPLICA_ID",
-      "sources": ["docs_config"]
+      "sources": ["docs_config", "exporter_config"]
     },
     {
       "config_key": "exporter-shared-key",
@@ -395,7 +444,7 @@
       "enum": [],
       "kind": "string",
       "name": "PENPOT_EXPORTER_SHARED_KEY",
-      "sources": ["backend_config"]
+      "sources": ["backend_config", "exporter_config"]
     },
     {
       "default": "",
@@ -430,6 +479,7 @@
         "backend_config",
         "compose",
         "docs_config",
+        "exporter_config",
         "frontend_entrypoint"
       ]
     },
@@ -527,7 +577,7 @@
       "enum": [],
       "kind": "string",
       "name": "PENPOT_HOST",
-      "sources": ["backend_config"]
+      "sources": ["backend_config", "exporter_config"]
     },
     {
       "default": "",
@@ -545,11 +595,11 @@
     },
     {
       "config_key": "http-server-host",
-      "default": "",
+      "default": "0.0.0.0",
       "enum": [],
       "kind": "string",
       "name": "PENPOT_HTTP_SERVER_HOST",
-      "sources": ["backend_config"]
+      "sources": ["backend_config", "exporter_default"]
     },
     {
       "config_key": "http-server-io-threads",
@@ -584,11 +634,11 @@
     },
     {
       "config_key": "http-server-port",
-      "default": "",
+      "default": "6061",
       "enum": [],
       "kind": "integer",
       "name": "PENPOT_HTTP_SERVER_PORT",
-      "sources": ["backend_config"]
+      "sources": ["backend_config", "exporter_default"]
     },
     {
       "default": "",
@@ -684,11 +734,12 @@
       "sources": ["docs_config", "frontend_entrypoint"]
     },
     {
+      "config_key": "internal-uri",
       "default": "http://penpot-frontend:8080",
       "enum": [],
-      "kind": "string",
+      "kind": "uri",
       "name": "PENPOT_INTERNAL_URI",
-      "sources": ["compose", "docs_config"]
+      "sources": ["compose", "docs_config", "exporter_config"]
     },
     {
       "default": "",
@@ -1261,6 +1312,7 @@
         "backend_config",
         "compose",
         "docs_config",
+        "exporter_config",
         "frontend_entrypoint"
       ]
     },
@@ -1406,7 +1458,7 @@
       "enum": [],
       "kind": "uri",
       "name": "PENPOT_REDIS_URI",
-      "sources": ["backend_config", "compose", "docs_config"]
+      "sources": ["backend_config", "compose", "docs_config", "exporter_config"]
     },
     {
       "config_key": "registration-domain-whitelist",
@@ -1599,12 +1651,20 @@
       "sources": ["backend_config"]
     },
     {
+      "config_key": "tempdir",
+      "default": "/tmp/penpot",
+      "enum": [],
+      "kind": "string",
+      "name": "PENPOT_TEMPDIR",
+      "sources": ["exporter_config"]
+    },
+    {
       "config_key": "tenant",
       "default": "default",
       "enum": [],
       "kind": "string",
       "name": "PENPOT_TENANT",
-      "sources": ["backend_config", "mcp"]
+      "sources": ["backend_config", "exporter_config", "mcp"]
     },
     {
       "config_key": "upload-max-chunk-size",
@@ -1637,6 +1697,38 @@
       "kind": "string",
       "name": "PENPOT_USER_FEEDBACK_DESTINATION",
       "sources": ["backend_config"]
+    },
+    {
+      "config_key": "wasm-worker-idle-timeout",
+      "default": "300",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_WASM_WORKER_IDLE_TIMEOUT",
+      "sources": ["exporter_config"]
+    },
+    {
+      "config_key": "wasm-worker-image-cache-size",
+      "default": "",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_WASM_WORKER_IMAGE_CACHE_SIZE",
+      "sources": ["exporter_config"]
+    },
+    {
+      "config_key": "wasm-worker-pool-max",
+      "default": "2",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_WASM_WORKER_POOL_MAX",
+      "sources": ["exporter_config"]
+    },
+    {
+      "config_key": "wasm-worker-pool-min",
+      "default": "1",
+      "enum": [],
+      "kind": "integer",
+      "name": "PENPOT_WASM_WORKER_POOL_MIN",
+      "sources": ["exporter_config"]
     },
     {
       "config_key": "worker-default-parallelism",
@@ -2118,16 +2210,17 @@
     }
   ],
   "sources": {
-    "backend_config": "https://raw.githubusercontent.com/penpot/penpot/2.19.4/backend/src/app/config.clj",
-    "compose": "https://raw.githubusercontent.com/penpot/penpot/2.19.4/docker/images/docker-compose.yaml",
+    "backend_config": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/backend/src/app/config.clj",
+    "compose": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/docker/images/docker-compose.yaml",
     "docs_config": "https://help.penpot.app/technical-guide/configuration/",
-    "flags": "https://raw.githubusercontent.com/penpot/penpot/2.19.4/common/src/app/common/flags.cljc",
-    "frontend_entrypoint": "https://raw.githubusercontent.com/penpot/penpot/2.19.4/docker/images/files/nginx-entrypoint.sh",
-    "mcp_tree": "https://api.github.com/repos/penpot/penpot/git/trees/2.19.4?recursive=1"
+    "exporter_config": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/exporter/src/app/config.cljs",
+    "flags": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/common/src/app/common/flags.cljc",
+    "frontend_entrypoint": "https://raw.githubusercontent.com/penpot/penpot/2.19.5/docker/images/files/nginx-entrypoint.sh",
+    "mcp_tree": "https://api.github.com/repos/penpot/penpot/git/trees/2.19.5?recursive=1"
   },
   "upstream": {
-    "release": "https://github.com/penpot/penpot/releases/tag/2.19.4",
+    "release": "https://github.com/penpot/penpot/releases/tag/2.19.5",
     "repo": "penpot/penpot",
-    "version": "2.19.4"
+    "version": "2.19.5"
   }
 }

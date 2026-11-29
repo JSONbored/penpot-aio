@@ -33,7 +33,13 @@ def test_happy_path_boot_and_restart_persists_generated_env(
     runtime: DockerRuntime,
 ) -> None:
     with runtime.container(
-        env_overrides={"PENPOT_PUBLIC_URI": "http://127.0.0.1:9001"}
+        env_overrides={
+            "PENPOT_PUBLIC_URI": "http://127.0.0.1:9001",
+            # Exporter settings without a default, blank as Unraid passes them.
+            "PENPOT_BROWSER_POOL_MAX": "",
+            "PENPOT_BROWSER_POOL_MIN": "",
+            "PENPOT_WASM_WORKER_IMAGE_CACHE_SIZE": "",
+        }
     ) as container:
         container.wait_for_http(path="/readyz")
         container.wait_for_http(path="/")
