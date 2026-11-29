@@ -30,9 +30,9 @@
 - Penpot is a real multi-service stack. Plan for at least 2 CPU cores and 4 GiB RAM, with more for active teams or large files.&#xD;
 - Public exposure should sit behind a trusted HTTPS reverse proxy. Remove [code]disable-secure-session-cookies[/code] and [code]disable-email-verification[/code] for production.&#xD;
 - The bundled Mailpit inbox is for local/lab capture, not real mail deliverability.</Overview>
-  <Changes>### 2026-11-28&#xD;
+  <Changes>### 2026-11-29&#xD;
 - Generated from CHANGELOG.md during release preparation. Do not edit manually.&#xD;
-- Move to the shared aio-base s6-overlay 3.2.3.2</Changes>
+- Inventory Penpot's exporter settings and keep blank ones from breaking it</Changes>
   <Category>Productivity Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/JSONbored/awesome-unraid/main/penpot-aio.xml</TemplateURL>
