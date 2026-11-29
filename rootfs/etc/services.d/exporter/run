@@ -14,5 +14,13 @@ export PATH="/command:/opt/imagick/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:
 export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/opt/penpot/browsers}"
 export PENPOT_HTTP_SERVER_PORT="6061"
 
+# The exporter merges every PENPOT_* value over its defaults, so an empty one (an
+# Unraid field left blank) replaces the default and fails its integer schema.
+while IFS= read -r name; do
+	if [[ ${name} == PENPOT_* && -z ${!name} ]]; then
+		unset "${name}"
+	fi
+done < <(compgen -e)
+
 cd /opt/penpot/exporter
 exec /command/s6-setuidgid penpot /usr/local/bin/node app.js

@@ -17,6 +17,7 @@ RAW_BASE = f"https://raw.githubusercontent.com/penpot/penpot/{UPSTREAM_VERSION}"
 
 SOURCES = {
     "backend_config": f"{RAW_BASE}/backend/src/app/config.clj",
+    "exporter_config": f"{RAW_BASE}/exporter/src/app/config.cljs",
     "flags": f"{RAW_BASE}/common/src/app/common/flags.cljc",
     "compose": f"{RAW_BASE}/docker/images/docker-compose.yaml",
     "frontend_entrypoint": f"{RAW_BASE}/docker/images/files/nginx-entrypoint.sh",
@@ -66,12 +67,16 @@ def simple_default(raw: str) -> str | None:
     return None
 
 
-def parse_backend_config(source: str) -> dict[str, dict[str, object]]:
+def parse_backend_config(
+    source: str, source_name: str = "backend_config"
+) -> dict[str, dict[str, object]]:
+    """Env settings of a Penpot config schema (the backend's, or the exporter's, which
+    uses the same `[:key {:optional true} type]` layout)."""
     items: dict[str, dict[str, object]] = {}
     defaults: dict[str, str] = {}
     in_defaults = False
     for line in source.splitlines():
-        if line.startswith("(def default"):
+        if line.startswith(("(def default", "(def ^:private defaults")):
             in_defaults = True
             continue
         if in_defaults and line.startswith("   :"):
@@ -97,7 +102,7 @@ def parse_backend_config(source: str) -> dict[str, dict[str, object]]:
                 "enum": [],
             },
         )
-        item["sources"].append("backend_config")
+        item["sources"].append(source_name)
         if "::sm/boolean" in schema:
             item["kind"] = "boolean"
         elif "::sm/int" in schema:
@@ -118,7 +123,7 @@ def parse_backend_config(source: str) -> dict[str, dict[str, object]]:
             {
                 "name": env_name(key),
                 "config_key": key,
-                "sources": ["backend_default"],
+                "sources": [source_name.replace("_config", "_default")],
                 "kind": "string",
                 "default": value,
                 "enum": [],
@@ -232,6 +237,7 @@ def merge_items(*groups: dict[str, dict[str, object]]) -> list[dict[str, object]
 
 def main() -> int:
     backend = fetch(SOURCES["backend_config"])
+    exporter = fetch(SOURCES["exporter_config"])
     flags = fetch(SOURCES["flags"])
     compose = fetch(SOURCES["compose"])
     frontend_entrypoint = fetch(SOURCES["frontend_entrypoint"])
@@ -239,6 +245,7 @@ def main() -> int:
 
     env_items = merge_items(
         parse_backend_config(backend),
+        parse_backend_config(exporter, "exporter_config"),
         parse_compose_env(compose),
         parse_env_names(frontend_entrypoint, "frontend_entrypoint"),
         parse_env_names(docs, "docs_config"),
