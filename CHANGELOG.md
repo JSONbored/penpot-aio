@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.19.5-aio.4 - 2026-12-04
+
+### Maintenance
+
+- Bump mailpit to v1.34.1 (#36)
+
 ## 2.19.5-aio.3 - 2026-11-29
 
 ### Features
